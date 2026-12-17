@@ -13,6 +13,8 @@ const volumeIncreaseAmount := 0.8
 
 var volumeDB := -16.0
 
+var damageAudio := preload("res://assets/sfx/sfx_tc_damage.wav")
+
 var dashAudioArray: Array = [
 		preload("res://assets/sfx/dash/sfx_tc_dash_noecho_5.wav"),
 		preload("res://assets/sfx/dash/sfx_tc_dash_noecho_6.wav"),
@@ -41,6 +43,7 @@ func _ready() -> void:
 	Animate(Config.AnimationState.Idle, Config.TreeSide.None)
 	$AudioStreamPlayerDash.max_polyphony = 30
 	$AudioStreamPlayerHit.max_polyphony = 30
+	$AudioStreamPlayerDamage.stream = damageAudio
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -130,6 +133,9 @@ func PlaySounds():
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
+
+	$AudioStreamPlayerDamage.play()
+	
 	area.process_mode = Node.PROCESS_MODE_DISABLED
 	Animate(Config.AnimationState.Hit, Config.TreeSide.None)
 	emit_signal('player_got_hit')
@@ -137,6 +143,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	life -= 1
 
 	if life > 0 and get_tree():
+	
 		get_tree().paused = true
 		await get_tree().create_timer(Config.HIT_FREEZE_TIME).timeout
 		get_tree().paused = false
