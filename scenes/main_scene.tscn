@@ -77,6 +77,8 @@ layout_mode = 1
 [node name="Tutorial" parent="HUD" unique_id=339132894 instance=ExtResource("15_si52b")]
 layout_mode = 1
 
+[node name="AudioStreamPlayer2DScore" type="AudioStreamPlayer2D" parent="." unique_id=15533818]
+
 [connection signal="increase_point" from="." to="HUD" method="_on_main_scene_increase_point"]
 [connection signal="current_position_updated" from="N_ActionLayer/Tree" to="." method="_on_tree_current_position_updated"]
 [connection signal="player_got_hit" from="PlayerCharacter" to="." method="_on_player_character_player_got_hit"]

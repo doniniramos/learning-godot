@@ -8,12 +8,15 @@ const Config = preload("res://scripts/config.gd")
 @onready var N_PlayerCharacter:Node2D = get_node("PlayerCharacter")
 @onready var N_Tree:Node2D = get_node("N_ActionLayer/Tree")
 
+var pointsSound := preload("res://assets/sfx/sfx_tc_100_points.wav")
+
 var bestScore := 0
 var score := 0
 var canScorePoint := true
 
 func _ready() -> void:
 	load_score()
+	$AudioStreamPlayer2DScore.stream = pointsSound
 
 func _on_player_character_player_got_hit() -> void:
 	canScorePoint = false
@@ -27,9 +30,14 @@ func _on_main_menu_home_button_pressed() -> void:
 func _on_tree_current_position_updated() -> void:
 	if get_tree():
 		await get_tree().create_timer(0.05).timeout
+
 	if canScorePoint:
 		score += 1
 		increase_point.emit(score)
+
+		if score % 100 == 0:
+			$AudioStreamPlayer2DScore.play()
+
 	canScorePoint = true
 
 func _on_hud_player_is_dead() -> void:
